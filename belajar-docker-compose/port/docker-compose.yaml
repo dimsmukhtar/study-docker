@@ -1,0 +1,16 @@
+version: "3.8"
+
+services: 
+  nginx-port1:
+    container_name: nginx-port1
+    image: dimsmukhtar/learn:nginx-latest
+    ports:
+      - protocol: tcp
+        published: 8080
+        target: 80
+
+  nginx-port2:
+    container_name: nginx-port2
+    image: dimsmukhtar/learn:nginx-latest
+    ports:
+      - "8081:80" # versi shortnya

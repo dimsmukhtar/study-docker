@@ -1,0 +1,33 @@
+version: "3.8"
+
+services:
+  mongodb-volume:
+    container_name: mongodb-volume
+    image: dimsmukhtar/learn:mongo-latest
+    ports:
+      - protocol: tcp
+        published: 8080
+        target: 27017
+    environment:
+      MONGODB_INITDB_ROOT_USERNAME: dims
+      MONGODB_INITDB_ROOT_PASSWORD: dims
+      MONGODB_INITDB_DATABASE: admin
+    volumes:
+      - type: bind
+        source: "./data-mongo-bind-mount"
+        target: "/data/db"
+        read_only: false
+
+  mongodb-volume2:
+    container_name: mongodb-volume2
+    image: dimsmukhtar/learn:mongo-latest
+    ports:
+      - protocol: tcp
+        published: 8081
+        target: 27017
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: dims
+      MONGO_INITDB_ROOT_PASSWORD: dims
+      MONGO_INITDB_DATABASE: admin
+    volumes:
+      - "./data-mongo-bind-mount2:/data/db" # versi shortnya

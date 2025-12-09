@@ -1,0 +1,15 @@
+version: "3.8"
+
+services: 
+  mongodb-example:
+    container_name: mongodb-example
+    image: dimsmukhtar/learn:mongo-latest
+    ports:
+      - protocol: tcp
+        published: 8080
+        target: 27017
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: dims
+      MONGO_INITDB_ROOT_PASSWORD: dims
+      MONGO_INITDB_DATABASE: admin
+  
